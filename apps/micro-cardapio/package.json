@@ -1,0 +1,21 @@
+{
+  "name": "micro-cardapio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Micro frontend do cardápio: lista de pratos com botão 'Adicionar ao pedido'",
+  "scripts": {
+    "dev": "cross-env NEXT_PRIVATE_LOCAL_WEBPACK=true next dev -p 3001",
+    "build": "cross-env NEXT_PRIVATE_LOCAL_WEBPACK=true next build",
+    "start": "cross-env NEXT_PRIVATE_LOCAL_WEBPACK=true next start -p 3001"
+  },
+  "dependencies": {
+    "next": "14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@module-federation/nextjs-mf": "8.8.36",
+    "cross-env": "^7.0.3",
+    "webpack": "5.101.0"
+  }
+}
