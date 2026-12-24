@@ -1,0 +1,24 @@
+{
+  "name": "sistema-pedidos-microfrontends",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema de pedidos dividido em micro frontends (Next.js 14 + Module Federation)",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n cardapio,pedido,container -c yellow,cyan,magenta \"npm run dev -w micro-cardapio\" \"npm run dev -w micro-pedido\" \"npm run dev -w container\"",
+    "dev:cardapio": "npm run dev -w micro-cardapio",
+    "dev:pedido": "npm run dev -w micro-pedido",
+    "dev:container": "npm run dev -w container",
+    "build": "npm run build -w micro-cardapio && npm run build -w micro-pedido && npm run build -w container",
+    "start": "concurrently -n cardapio,pedido,container -c yellow,cyan,magenta \"npm run start -w micro-cardapio\" \"npm run start -w micro-pedido\" \"npm run start -w container\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "overrides": {
+    "webpack": "5.101.0",
+    "enhanced-resolve": "5.18.3"
+  }
+}
